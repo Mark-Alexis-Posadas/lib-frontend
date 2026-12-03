@@ -42,10 +42,6 @@ export const ReturnsPage = () => {
     queryKey: ["returns", queryString],
     queryFn: () => api.get(`/returns?${queryString}`),
   });
-  const settingsQuery = useQuery({
-    queryKey: ["settings"],
-    queryFn: () => api.get("/settings"),
-  });
   const client = useQueryClient();
   const returnMutation = useMutation({
     mutationFn: (id) => api.post(`/returns/${id}`),
@@ -55,11 +51,10 @@ export const ReturnsPage = () => {
       client.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
-  if (isLoading || settingsQuery.isLoading) return <Loading />;
-  if (error || settingsQuery.error)
-    return <LoadError error={error || settingsQuery.error} />;
+  if (isLoading) return <Loading />;
+  if (error) return <LoadError error={error} />;
   const paginator = data.data;
-  const finePerDay = Number(settingsQuery.data.data.fine_per_day);
+  const finePerDay = Number(data.fine_per_day);
   return (
     <>
       <PageTitle

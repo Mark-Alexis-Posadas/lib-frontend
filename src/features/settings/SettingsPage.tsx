@@ -47,7 +47,11 @@ export const SettingsPage = () => {
   const borrowing = useMutation({
     mutationFn: (values: Record<string, FormDataEntryValue>) =>
       api.put("/settings/borrowing", values),
-    onSuccess: () => client.invalidateQueries({ queryKey: ["settings"] }),
+    onSuccess: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: ["settings"] }),
+        client.invalidateQueries({ queryKey: ["returns"] }),
+      ]),
   });
   const { user } = useOutletContext<{ user: User }>();
   if (isLoading) return <Loading />;

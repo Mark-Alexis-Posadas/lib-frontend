@@ -46,6 +46,9 @@ export const navItems = [
 
 export const AppLayout = () => {
   const { user: actualUser } = useOutletContext<{ user: User }>();
+  const visibleItems = navItems.filter(
+    ([path]) => path !== "/settings" || actualUser.role === "admin",
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoutError, setLogoutError] = useState(null);
   const darkMode = useUiStore((state) => state.darkMode);
@@ -85,7 +88,7 @@ export const AppLayout = () => {
           </span>
         </div>
         <nav className="space-y-1 p-4">
-          {navItems.map(([to, icon, label], index) => (
+          {visibleItems.map(([to, icon, label], index) => (
             <React.Fragment key={to}>
               {index === 6 && (
                 <div className="my-4 border-t border-gray-200 dark:border-gray-800" />
@@ -109,7 +112,7 @@ export const AppLayout = () => {
         <header className="sticky top-0 z-20 border-b border-gray-200 bg-white/95 backdrop-blur dark:border-gray-800 dark:bg-gray-900/95">
           <div className="flex min-h-16 items-center justify-between gap-4 px-4 sm:px-6">
             <nav className="flex gap-3 overflow-x-auto lg:hidden">
-              {navItems.map(([to, icon, label]) => (
+              {visibleItems.map(([to, icon, label]) => (
                 <NavLink
                   key={to}
                   to={to}

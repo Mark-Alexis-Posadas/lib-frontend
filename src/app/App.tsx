@@ -27,6 +27,7 @@ import {
 } from "../features/borrowings/BorrowingsPage";
 import { ReturnsPage } from "../features/returns/ReturnsPage";
 import { ReportsPage } from "../features/reports/ReportsPage";
+import { RequireAdmin } from "../features/auth/RequireAdmin";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { ProfilePage } from "../features/profile/ProfilePage";
 
@@ -41,8 +42,7 @@ export const AppRoot = () => {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          <Route path="/login" element={<AuthPage mode="login" />} />
-          <Route path="/register" element={<AuthPage mode="register" />} />
+          <Route path="/login" element={<AuthPage />} />
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
               <Route index element={<DashboardPage />} />
@@ -62,7 +62,9 @@ export const AppRoot = () => {
               <Route path="borrowings/:id/edit" element={<BorrowingEditor />} />
               <Route path="returns" element={<ReturnsPage />} />
               <Route path="reports" element={<ReportsPage />} />
-              <Route path="settings" element={<SettingsPage />} />
+              <Route element={<RequireAdmin />}>
+                <Route path="settings" element={<SettingsPage />} />
+              </Route>
               <Route path="profile" element={<ProfilePage />} />
             </Route>
           </Route>
