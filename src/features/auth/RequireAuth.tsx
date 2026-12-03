@@ -12,7 +12,7 @@ import {
   secondaryButtonClass,
 } from "../../shared/ui/components";
 
-export const RequireAuth = () => {
+export const RequireAuth = ({ portal = false }: { portal?: boolean }) => {
   const [logoutError, setLogoutError] = useState<unknown>(null);
   const token = useAuthStore((state) => state.token);
   const clearAuth = useAuthStore((state) => state.clearAuth);
@@ -46,12 +46,19 @@ export const RequireAuth = () => {
       </main>
     );
 
-  if (data?.data.role !== "admin" && data?.data.role !== "staff") {
+  const user = data?.data;
+  if (user?.role === "member" && user.member_id != null) {
+    return portal ? (
+      <Outlet context={{ user }} />
+    ) : (
+      <Navigate to="/portal" replace />
+    );
+  }
+  if (user?.role !== "admin" && user?.role !== "staff") {
     return (
       <main className="p-6">
         <Alert>
-          This account has no library management access. Contact your
-          administrator.
+          This account has no library access. Contact your administrator.
         </Alert>
         {logoutError && <LoadError error={logoutError} />}
         <button
@@ -72,5 +79,5 @@ export const RequireAuth = () => {
     );
   }
 
-  return <Outlet context={{ user: data.data }} />;
+  return portal ? <Navigate to="/" replace /> : <Outlet context={{ user }} />;
 };

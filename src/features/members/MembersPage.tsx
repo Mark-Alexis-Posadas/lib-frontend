@@ -32,6 +32,9 @@ import {
   Table,
 } from "../../shared/ui/components";
 
+import type { User } from "../../shared/types";
+import { MemberEnrollment } from "./MemberEnrollment";
+
 export const MembersPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const search = searchParams.get("search") || "";
@@ -238,6 +241,7 @@ export const MemberEditor = () => {
 };
 
 export const MemberDetails = () => {
+  const { user } = useOutletContext<{ user: User }>();
   const { id } = useParams();
   const { data, isLoading, error } = useQuery({
     queryKey: ["member", id],
@@ -298,6 +302,13 @@ export const MemberDetails = () => {
           />
         </Card>
       </div>
+      {user.role === "admin" && (
+        <MemberEnrollment
+          key={member.id}
+          memberId={member.id}
+          enrolled={member.account_exists}
+        />
+      )}
     </>
   );
 };

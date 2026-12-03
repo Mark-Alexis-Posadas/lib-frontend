@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { queryClient } from "./queryClient";
 import { useUiStore } from "./stores";
+import { PortalLayout } from "../features/portal/PortalLayout";
+import { PortalPage } from "../features/portal/PortalPage";
 import { AppLayout } from "./layout/AppLayout";
 import { RequireAuth } from "../features/auth/RequireAuth";
 import { AuthPage } from "../features/auth/AuthPage";
@@ -43,6 +45,14 @@ export const AppRoot = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<AuthPage />} />
+          <Route element={<RequireAuth portal />}>
+            <Route path="portal" element={<PortalLayout />}>
+              <Route index element={<Navigate to="loans" replace />} />
+              <Route path="loans" element={<PortalPage view="loans" />} />
+              <Route path="history" element={<PortalPage view="history" />} />
+              <Route path="fines" element={<PortalPage view="fines" />} />
+            </Route>
+          </Route>
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
               <Route index element={<DashboardPage />} />

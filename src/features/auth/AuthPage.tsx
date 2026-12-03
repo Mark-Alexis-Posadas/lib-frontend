@@ -35,7 +35,9 @@ export const AuthPage = () => {
       client.clear();
       setAuth(result.token, result.user);
       client.setQueryData(["me", result.token], { data: result.user });
-      navigate("/", { replace: true });
+      navigate(result.user.role === "member" ? "/portal" : "/", {
+        replace: true,
+      });
     } catch (requestError) {
       setError(requestError);
     } finally {
