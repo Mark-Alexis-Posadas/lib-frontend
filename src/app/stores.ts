@@ -32,7 +32,8 @@ export const useUiStore = create<UiState>()(
     persist<UiState, [], [], Pick<UiState, "darkMode">>(
         (set) => ({
             darkMode: false,
-            toggleDarkMode: () => set((state) => ({ darkMode: !state.darkMode })),
+            toggleDarkMode: () =>
+                set((state) => ({ darkMode: !state.darkMode })),
         }),
         {
             name: "library-ui",

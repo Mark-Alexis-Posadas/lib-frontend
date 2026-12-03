@@ -16,7 +16,11 @@ export class ApiError extends Error {
     status: number;
     errors: Record<string, string[]>;
 
-    constructor(message: string, status: number, errors: Record<string, string[]> = {}) {
+    constructor(
+        message: string,
+        status: number,
+        errors: Record<string, string[]> = {},
+    ) {
         super(message);
         this.name = "ApiError";
         this.status = status;
@@ -71,10 +75,14 @@ export const assetUrl = (path: string): string => `${apiBaseUrl}${path}`;
 
 export const api = {
     get: <T = any>(path: string): Promise<T> => request<T>(path),
-    post: <T = any>(path: string, body?: FormData | Record<string, unknown>): Promise<T> =>
-        request<T>(path, { method: "POST", body }),
-    put: <T = any>(path: string, body?: FormData | Record<string, unknown>): Promise<T> =>
-        request<T>(path, { method: "PUT", body }),
+    post: <T = any>(
+        path: string,
+        body?: FormData | Record<string, unknown>,
+    ): Promise<T> => request<T>(path, { method: "POST", body }),
+    put: <T = any>(
+        path: string,
+        body?: FormData | Record<string, unknown>,
+    ): Promise<T> => request<T>(path, { method: "PUT", body }),
     delete: <T = any>(path: string): Promise<T> =>
         request<T>(path, { method: "DELETE" }),
 };

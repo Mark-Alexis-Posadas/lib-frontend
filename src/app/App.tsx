@@ -7,10 +7,24 @@ import { AppLayout } from "./layout/AppLayout";
 import { RequireAuth } from "../features/auth/RequireAuth";
 import { AuthPage } from "../features/auth/AuthPage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
-import { BooksPage, BookDetails, BookEditor } from "../features/books/BooksPage";
-import { MembersPage, MemberDetails, MemberEditor } from "../features/members/MembersPage";
-import { CategoriesPage, CategoryEditor } from "../features/categories/CategoriesPage";
-import { BorrowingsPage, BorrowingEditor } from "../features/borrowings/BorrowingsPage";
+import {
+    BooksPage,
+    BookDetails,
+    BookEditor,
+} from "../features/books/BooksPage";
+import {
+    MembersPage,
+    MemberDetails,
+    MemberEditor,
+} from "../features/members/MembersPage";
+import {
+    CategoriesPage,
+    CategoryEditor,
+} from "../features/categories/CategoriesPage";
+import {
+    BorrowingsPage,
+    BorrowingEditor,
+} from "../features/borrowings/BorrowingsPage";
 import { ReturnsPage } from "../features/returns/ReturnsPage";
 import { ReportsPage } from "../features/reports/ReportsPage";
 import { SettingsPage } from "../features/settings/SettingsPage";

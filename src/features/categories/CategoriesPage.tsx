@@ -1,9 +1,36 @@
 import React, { useEffect, useState } from "react";
-import { NavLink, Navigate, Outlet, useNavigate, useOutletContext, useParams, useSearchParams } from "react-router-dom";
+import {
+    NavLink,
+    Navigate,
+    Outlet,
+    useNavigate,
+    useOutletContext,
+    useParams,
+    useSearchParams,
+} from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
-import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
+import {
+    Alert,
+    Avatar,
+    Badge,
+    buttonClass,
+    Card,
+    Field,
+    formatDate,
+    Info,
+    inputClass,
+    LoadError,
+    Loading,
+    messageFrom,
+    PageTitle,
+    Pagination,
+    RecordForm,
+    secondaryButtonClass,
+    StatCard,
+    Table,
+} from "../../shared/ui/components";
 
 export const CategoriesPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
