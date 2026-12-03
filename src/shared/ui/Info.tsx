@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-export function Info({
+export const Info = ({
     label,
     value,
 }: {
     label: string;
     value?: ReactNode;
-}) {
+}) => {
     return (
         <div>
             <p className="text-xs text-gray-500">{label}</p>
@@ -15,4 +15,4 @@ export function Info({
             </p>
         </div>
     );
-}
+};

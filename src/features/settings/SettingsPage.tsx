@@ -6,7 +6,7 @@ import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 import type { User } from "../../shared/types";
 
-export function SettingsPage() {
+export const SettingsPage = () => {
     const { data, isLoading, error } = useQuery({
         queryKey: ["settings"],
         queryFn: () => api.get("/settings"),
@@ -148,4 +148,4 @@ export function SettingsPage() {
             </div>
         </>
     );
-}
+};

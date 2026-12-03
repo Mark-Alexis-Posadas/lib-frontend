@@ -1,13 +1,13 @@
 import { assetUrl } from "../api/client";
 import type { User } from "../types";
 
-export function Avatar({
+export const Avatar = ({
     user,
     size = "h-9 w-9",
 }: {
     user?: Partial<User> | null;
     size?: string;
-}) {
+}) => {
     if (user?.profile_image) {
         return (
             <img
@@ -24,4 +24,4 @@ export function Avatar({
             {user?.name?.slice(0, 1).toUpperCase() || "U"}
         </span>
     );
-}
+};

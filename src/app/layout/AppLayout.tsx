@@ -17,7 +17,7 @@ export const navItems = [
     ["/settings", "⚙️", "Settings"],
 ];
 
-export function AppLayout() {
+export const AppLayout = () => {
     const { user: actualUser } = useOutletContext<{ user: User }>();
     const [menuOpen, setMenuOpen] = useState(false);
     const [logoutError, setLogoutError] = useState(null);
@@ -155,4 +155,4 @@ export function AppLayout() {
             </div>
         </div>
     );
-}
+};

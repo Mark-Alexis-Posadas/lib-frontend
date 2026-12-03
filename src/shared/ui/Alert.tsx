@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-export function Alert({
+export const Alert = ({
     children,
     tone = "error",
 }: {
     children?: ReactNode;
     tone?: "error" | "success";
-}) {
+}) => {
     const colors =
         tone === "success"
             ? "border-green-200 bg-green-50 text-green-700 dark:border-green-900 dark:bg-green-950/40 dark:text-green-300"
@@ -20,4 +20,4 @@ export function Alert({
             {children}
         </div>
     );
-}
+};

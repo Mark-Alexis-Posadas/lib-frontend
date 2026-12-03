@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function ReportsPage() {
+export const ReportsPage = () => {
     const [period, setPeriod] = useState("this_month");
     const { data, isLoading, error } = useQuery({
         queryKey: ["reports", period],
@@ -138,4 +138,4 @@ export function ReportsPage() {
             </div>
         </>
     );
-}
+};

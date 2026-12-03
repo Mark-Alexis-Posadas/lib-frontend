@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-export function Table({
+export const Table = ({
     headers,
     rows,
 }: {
     headers: string[];
     rows: ReactNode[][];
-}) {
+}) => {
     return (
         <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-800">
@@ -53,4 +53,4 @@ export function Table({
             </table>
         </div>
     );
-}
+};

@@ -6,7 +6,7 @@ interface PageTitleProps {
     action?: ReactNode;
 }
 
-export function PageTitle({ title, description, action }: PageTitleProps) {
+export const PageTitle = ({ title, description, action }: PageTitleProps) => {
     return (
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -22,4 +22,4 @@ export function PageTitle({ title, description, action }: PageTitleProps) {
             {action}
         </div>
     );
-}
+};

@@ -16,14 +16,14 @@ interface RecordFormProps {
     wide?: boolean;
 }
 
-export function RecordForm({
+export const RecordForm = ({
     fields,
     initial = {},
     submitLabel = "Save",
     onSubmit,
     cancelTo,
     wide = false,
-}: RecordFormProps) {
+}: RecordFormProps) => {
     const [error, setError] = useState<unknown>(null);
     const [saved, setSaved] = useState(false);
     const [saving, setSaving] = useState(false);
@@ -87,4 +87,4 @@ export function RecordForm({
             </form>
         </Card>
     );
-}
+};

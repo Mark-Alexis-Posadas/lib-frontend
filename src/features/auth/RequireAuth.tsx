@@ -6,7 +6,7 @@ import { queryClient } from "../../app/queryClient";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function RequireAuth() {
+export const RequireAuth = () => {
     const token = useAuthStore((state) => state.token);
     const clearAuth = useAuthStore((state) => state.clearAuth);
     const { data, isLoading, error } = useQuery({
@@ -40,4 +40,4 @@ export function RequireAuth() {
         );
 
     return <Outlet context={{ user: data.data }} />;
-}
+};

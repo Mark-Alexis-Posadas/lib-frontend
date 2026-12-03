@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function BooksPage() {
+export const BooksPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const search = searchParams.get("search") || "";
     const categoryId = searchParams.get("category_id") || "";
@@ -165,7 +165,7 @@ export function BooksPage() {
             </Card>
         </>
     );
-}
+};
 
 export const bookFields = (categories) => [
     { name: "title", label: "Book Title", required: true },
@@ -194,7 +194,7 @@ export const bookFields = (categories) => [
     { name: "description", label: "Description", multiline: true, wide: true },
 ];
 
-export function BookEditor() {
+export const BookEditor = () => {
     const { id } = useParams();
     const editing = Boolean(id);
     const navigate = useNavigate();
@@ -241,9 +241,9 @@ export function BookEditor() {
             />
         </>
     );
-}
+};
 
-export function BookDetails() {
+export const BookDetails = () => {
     const { id } = useParams();
     const { data, isLoading, error } = useQuery({
         queryKey: ["book", id],
@@ -302,4 +302,4 @@ export function BookDetails() {
             </Card>
         </>
     );
-}
+};

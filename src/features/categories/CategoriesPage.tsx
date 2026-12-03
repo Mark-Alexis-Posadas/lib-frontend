@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function CategoriesPage() {
+export const CategoriesPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const page = searchParams.get("page") || "1";
     const { data, isLoading, error } = useQuery({
@@ -70,9 +70,9 @@ export function CategoriesPage() {
             </Card>
         </>
     );
-}
+};
 
-export function CategoryEditor() {
+export const CategoryEditor = () => {
     const { id } = useParams();
     const editing = Boolean(id);
     const navigate = useNavigate();
@@ -114,4 +114,4 @@ export function CategoryEditor() {
             />
         </>
     );
-}
+};

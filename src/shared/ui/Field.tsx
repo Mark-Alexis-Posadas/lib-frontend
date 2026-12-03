@@ -15,7 +15,7 @@ export interface FieldDefinition {
     options?: { value: string | number; label: string }[];
 }
 
-export function Field({
+export const Field = ({
     field,
     value,
     onChange,
@@ -23,7 +23,7 @@ export function Field({
     field: FieldDefinition;
     value?: string | number | null;
     onChange?: (name: string, value: string) => void;
-}) {
+}) => {
     const common = {
         id: field.name,
         name: field.name,
@@ -65,4 +65,4 @@ export function Field({
             )}
         </label>
     );
-}
+};

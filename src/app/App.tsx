@@ -16,7 +16,7 @@ import { ReportsPage } from "../features/reports/ReportsPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { ProfilePage } from "../features/profile/ProfilePage";
 
-export function AppRoot() {
+export const AppRoot = () => {
     const darkMode = useUiStore((state) => state.darkMode);
 
     useEffect(() => {
@@ -90,4 +90,4 @@ export function AppRoot() {
             </BrowserRouter>
         </QueryClientProvider>
     );
-}
+};

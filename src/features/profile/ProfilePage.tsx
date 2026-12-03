@@ -6,7 +6,7 @@ import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 import type { User } from "../../shared/types";
 
-export function ProfilePage() {
+export const ProfilePage = () => {
     const { user } = useOutletContext<{ user: User }>();
     const client = useQueryClient();
     const [profileError, setProfileError] = useState<unknown>(null);
@@ -184,4 +184,4 @@ export function ProfilePage() {
             </div>
         </>
     );
-}
+};

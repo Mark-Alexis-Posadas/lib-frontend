@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Card } from "./Card";
 
-export function StatCard({
+export const StatCard = ({
     title,
     value,
     icon,
@@ -11,7 +11,7 @@ export function StatCard({
     value: number | string;
     icon: ReactNode;
     description?: string;
-}) {
+}) => {
     const displayValue =
         typeof value === "number" ? value.toLocaleString() : value;
     return (
@@ -30,4 +30,4 @@ export function StatCard({
             </div>
         </Card>
     );
-}
+};

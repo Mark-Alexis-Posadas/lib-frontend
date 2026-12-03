@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function MembersPage() {
+export const MembersPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const search = searchParams.get("search") || "";
     const status = searchParams.get("status") || "";
@@ -162,7 +162,7 @@ export function MembersPage() {
             </Card>
         </>
     );
-}
+};
 
 export const memberFields = [
     { name: "first_name", label: "First Name", required: true },
@@ -182,7 +182,7 @@ export const memberFields = [
     { name: "address", label: "Address", multiline: true, wide: true },
 ];
 
-export function MemberEditor() {
+export const MemberEditor = () => {
     const { id } = useParams();
     const editing = Boolean(id);
     const navigate = useNavigate();
@@ -220,9 +220,9 @@ export function MemberEditor() {
             />
         </>
     );
-}
+};
 
-export function MemberDetails() {
+export const MemberDetails = () => {
     const { id } = useParams();
     const { data, isLoading, error } = useQuery({
         queryKey: ["member", id],
@@ -289,4 +289,4 @@ export function MemberDetails() {
             </div>
         </>
     );
-}
+};

@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function ReturnsPage() {
+export const ReturnsPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const search = searchParams.get("search") || "";
     const page = searchParams.get("page") || "1";
@@ -123,4 +123,4 @@ export function ReturnsPage() {
             </Card>
         </>
     );
-}
+};

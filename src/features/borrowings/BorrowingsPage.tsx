@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function BorrowingsPage() {
+export const BorrowingsPage = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const search = searchParams.get("search") || "";
     const status = searchParams.get("status") || "";
@@ -152,7 +152,7 @@ export function BorrowingsPage() {
             </Card>
         </>
     );
-}
+};
 
 export const borrowingFields = (members, books) => [
     {
@@ -194,7 +194,7 @@ export const borrowingFields = (members, books) => [
     { name: "notes", label: "Notes", multiline: true, wide: true },
 ];
 
-export function BorrowingEditor() {
+export const BorrowingEditor = () => {
     const { id } = useParams();
     const editing = Boolean(id);
     const navigate = useNavigate();
@@ -247,4 +247,4 @@ export function BorrowingEditor() {
             />
         </>
     );
-}
+};

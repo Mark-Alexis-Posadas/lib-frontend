@@ -1,12 +1,12 @@
 import { secondaryButtonClass } from "./styles";
 
-export function Pagination({
+export const Pagination = ({
     paginator,
     onPage,
 }: {
     paginator: any;
     onPage: (page: number) => void;
-}) {
+}) => {
     if (!paginator || paginator.last_page <= 1) return null;
     return (
         <div className="flex items-center justify-between border-t border-gray-200 px-5 py-4 text-sm dark:border-gray-800">
@@ -31,4 +31,4 @@ export function Pagination({
             </div>
         </div>
     );
-}
+};

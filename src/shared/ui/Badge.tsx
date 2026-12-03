@@ -1,4 +1,4 @@
-export function Badge({ value }: { value?: string }) {
+export const Badge = ({ value }: { value?: string }) => {
     const colors = {
         active: "bg-green-100 text-green-700",
         borrowed: "bg-blue-100 text-blue-700",
@@ -13,4 +13,4 @@ export function Badge({ value }: { value?: string }) {
             {value?.charAt(0).toUpperCase() + value?.slice(1)}
         </span>
     );
-}
+};

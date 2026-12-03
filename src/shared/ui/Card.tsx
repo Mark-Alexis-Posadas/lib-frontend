@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export function Card({
+export const Card = ({
     children,
     className = "",
     id,
@@ -8,7 +8,7 @@ export function Card({
     children?: ReactNode;
     className?: string;
     id?: string;
-}) {
+}) => {
     return (
         <section
             id={id}
@@ -17,4 +17,4 @@ export function Card({
             {children}
         </section>
     );
-}
+};

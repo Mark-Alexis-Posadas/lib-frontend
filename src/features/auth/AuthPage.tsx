@@ -5,7 +5,7 @@ import { api, ApiError, assetUrl } from "../../shared/api/client";
 import { useAuthStore, useUiStore } from "../../app/stores";
 import { Alert, Avatar, Badge, buttonClass, Card, Field, formatDate, Info, inputClass, LoadError, Loading, messageFrom, PageTitle, Pagination, RecordForm, secondaryButtonClass, StatCard, Table } from "../../shared/ui/components";
 
-export function AuthPage({ mode }: { mode: "login" | "register" }) {
+export const AuthPage = ({ mode }: { mode: "login" | "register" }) => {
     const isRegister = mode === "register";
     const [error, setError] = useState<unknown>(null);
     const [saving, setSaving] = useState(false);
@@ -155,4 +155,4 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
             </div>
         </main>
     );
-}
+};

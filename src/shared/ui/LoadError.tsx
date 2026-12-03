@@ -1,6 +1,6 @@
 import { messageFrom } from "../utils/messageFrom";
 import { Alert } from "./Alert";
 
-export function LoadError({ error }: { error: unknown }) {
+export const LoadError = ({ error }: { error: unknown }) => {
     return <Alert>{messageFrom(error)}</Alert>;
-}
+};
